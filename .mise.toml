@@ -1,0 +1,18 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+# Use uv for Python package management
+UV_PYTHON_PREFERENCE = "only-managed"
+# Automatically activate venv
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.uv-lock]
+description = "Lock dependencies from requirements.txt to requirements.lock"
+run = "uv pip compile requirements.txt -o requirements.lock --quiet"
+
+[tasks.uv-sync]
+description = "Sync venv with requirements.lock"
+run = "uv pip sync requirements.lock"
+depends = ["uv-lock"]

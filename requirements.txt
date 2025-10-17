@@ -1,0 +1,10 @@
+ray[all]==2.50.0
+numpy==2.3.3
+pandas==2.3.3
+matplotlib==3.10.7
+scipy==1.16.2
+scikit-learn==1.7.2
+xgboost==3.0.5
+
+jupyterlab==4.4.9
+ipywidgets==8.1.7
